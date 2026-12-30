@@ -1,6 +1,6 @@
 {
-  "name": "Tablón de Notas del Equipo",
-  "short_name": "Notas Equipo",
+  "name": "Tablón de Notas",
+  "short_name": "Mis Notas",
   "description": "App ligera de notas amarillas para el equipo con guardado local y copia en JSON.",
   "start_url": "./",
   "scope": "./",
