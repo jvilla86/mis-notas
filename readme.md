@@ -47,4 +47,4 @@ Aplicación web ligera, *local-first* y configurada como **PWA (Progressive Web 
 
 ## Créditos
 
-Creado por **[Tu Nombre]** con apoyo de **Gemini**.
+Creado por **José Villa** con apoyo de **Gemini**.
