@@ -7,7 +7,7 @@
        |_| \_|\___/ \__\__,_|___/  \____\___/|_| |_| |_| .__/ \__,_|\___|
                                                          |_|
        .---.   misNotas — Tablón de Notas del Equipo
-      /     \  Creado por: [Tu Nombre]
+      /     \  Creado por: José M. Villa
       | (*) |  Co-diseñado con: Gemini
       \     /  Modo: Local / PWA (HTML + CSS + JS)
        `---'
@@ -511,6 +511,87 @@
       gap: 8px;
       align-items: center;
     }
+
+    .mobile-filter-toggle {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        padding: 8px 12px;
+      }
+
+      .header-inner {
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+
+      h1 {
+        font-size: 1.05rem;
+        white-space: nowrap;
+      }
+
+      .subtitle {
+        display: none;
+      }
+
+      .header-actions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .header-actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .header-actions .btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      main {
+        margin: 12px auto;
+        padding: 0 12px 36px;
+      }
+
+      .mobile-filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .mobile-filter-toggle {
+        display: inline-flex;
+      }
+
+      .toolbar {
+        display: none;
+        padding: 10px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .toolbar.is-open {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -545,6 +626,20 @@
   </header>
 
   <main>
+    <div class="mobile-filter-bar">
+      <button
+        type="button"
+        class="mobile-filter-toggle"
+        id="btnToggleFilters"
+        aria-expanded="false"
+        aria-controls="filtersToolbar"
+      >
+        <span>Filtros y búsqueda</span>
+        <span id="filterToggleIcon">▾</span>
+      </button>
+    </div>
+
+    <section class="toolbar" id="filtersToolbar" aria-label="Filtros y búsqueda">
     <section class="toolbar" aria-label="Filtros y búsqueda">
       <input class="input" id="searchInput" type="search" placeholder="Buscar por título, contenido o autor..." />
       <select class="select" id="typeFilter" aria-label="Filtrar por categoría"></select>
@@ -1282,6 +1377,30 @@
         navigator.serviceWorker.register("./service-worker.js").catch(() => {});
       });
     }
+
+
+    const btnToggleFilters = document.getElementById("btnToggleFilters");
+    const filtersToolbar = document.getElementById("filtersToolbar");
+    const filterToggleIcon = document.getElementById("filterToggleIcon");
+
+    function updateFilterToggleLabel() {
+      const hasSearch = els.search.value.trim().length > 0;
+      const hasType = els.typeFilter.value !== "todos";
+      const activeCount = Number(hasSearch) + Number(hasType);
+      const label = activeCount > 0 ? `Filtros (${activeCount})` : "Filtros y búsqueda";
+      btnToggleFilters.querySelector("span").textContent = label;
+    }
+
+    btnToggleFilters?.addEventListener("click", () => {
+      const isOpen = filtersToolbar.classList.toggle("is-open");
+      btnToggleFilters.setAttribute("aria-expanded", String(isOpen));
+      filterToggleIcon.textContent = isOpen ? "▴" : "▾";
+    });
+
+    els.search.addEventListener("input", updateFilterToggleLabel);
+    els.typeFilter.addEventListener("change", updateFilterToggleLabel);
+    els.clearFilters.addEventListener("click", updateFilterToggleLabel);
+    updateFilterToggleLabel();
 
     loadData();
     syncCategorySelects();
