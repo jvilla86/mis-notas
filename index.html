@@ -1,16 +1,16 @@
 <!--
   ===========================================================================
-        _   _       _              
-       | \ | | ___ | |_ __ _ ___   
-       |  \| |/ _ \| __/ _` / __| 
-       | |\  | (_) | || (_| \__ \ 
-       |_| \_|\___/ \__\__,_|___/  
-                                                        
-       .---.   Tablón de Notas José Miguel Villa
-      /     \  Creado por: Ironvil
+        _   _       _               ____                          _
+       | \ | | ___ | |_ __ _ ___   / ___|___  _ __ ___  _ __   __| | ___
+       |  \| |/ _ \| __/ _` / __| | |   / _ \| '_ ` _ \| '_ \ / _` |/ _ \
+       | |\  | (_) | || (_| \__ \ | |__| (_) | | | | | | |_) | (_| |  __/
+       |_| \_|\___/ \__\__,_|___/  \____\___/|_| |_| |_| .__/ \__,_|\___|
+                                                         |_|
+       .---.   misNotas — Tablón de Notas del Equipo
+      /     \  Creado por: [Tu Nombre]
       | (*) |  Co-diseñado con: Gemini
-      \     /  Fecha: Diciembre 2026
-       `---'   Modo: Local / Offline (HTML + CSS + JS)
+      \     /  Modo: Local / PWA (HTML + CSS + JS)
+       `---'
   ===========================================================================
 -->
 <!DOCTYPE html>
@@ -18,10 +18,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>misNotas</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#fef9c3" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Tablón de Notas de José</title>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -34,9 +34,7 @@
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --danger: #dc2626;
-      --danger-hover: #b91c1c;
       --radius: 10px;
-      --rojo: #F54927;
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
@@ -166,10 +164,6 @@
       margin-bottom: 20px;
     }
 
-    .rojo{
-	color: var(--rojo);
-    }
-
     @media (max-width: 760px) {
       .toolbar { grid-template-columns: 1fr; }
     }
@@ -274,7 +268,7 @@
       min-height: 210px;
       background: var(--note-bg);
       border: 1px solid var(--note-border);
-      border-left: 6px solid #eab308;
+      border-left: 6px solid var(--cat-color, #eab308);
       border-radius: var(--radius);
       padding: 16px 16px 28px;
       box-shadow: var(--shadow);
@@ -301,11 +295,6 @@
       user-select: none;
     }
 
-    .card[data-type="Antropología"] { border-left-color: #0284c7; }
-    .card[data-type="Ideas"] { border-left-color: #059669; }
-    .card[data-type="Linux"] { border-left-color: #7c3aed; }
-    .card[data-type="Ciberseg"] { border-left-color: #dc2626; }
-
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -330,16 +319,11 @@
       letter-spacing: 0.04em;
       padding: 3px 8px;
       border-radius: 999px;
-      background: #fef08a;
-      color: #713f12;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--cat-bg, #fef08a);
+      color: var(--cat-color, #713f12);
+      border: 1px solid color-mix(in srgb, var(--cat-color, #ca8a04) 35%, transparent);
       white-space: nowrap;
     }
-
-    .card[data-type="Antropología"] .badge { background: #e0f2fe; color: #075985; }
-    .card[data-type="Ideas"] .badge { background: #d1fae5; color: #065f46; }
-    .card[data-type="Linux"] .badge { background: #ede9fe; color: #5b21b6; }
-    .card[data-type="Ciberseg"] .badge { background: #fee2e2; color: #991b1b; }
 
     .card-title {
       margin: 0;
@@ -355,7 +339,23 @@
       word-break: break-word;
       flex: 1;
       overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(161, 98, 7, 0.45) #fef08a;
     }
+
+    .card.pinned .card-body {
+      scrollbar-color: rgba(133, 77, 14, 0.55) #fde047;
+    }
+
+    .card-body::-webkit-scrollbar { width: 8px; }
+    .card-body::-webkit-scrollbar-track { background: #fef08a; border-radius: 999px; }
+    .card-body::-webkit-scrollbar-thumb {
+      background: rgba(161, 98, 7, 0.42);
+      border-radius: 999px;
+      border: 2px solid #fef08a;
+    }
+    .card.pinned .card-body::-webkit-scrollbar-track { background: #fde047; }
+    .card.pinned .card-body::-webkit-scrollbar-thumb { border-color: #fde047; }
 
     .card-meta {
       font-size: 0.8rem;
@@ -371,43 +371,6 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-    }
-
-
-.card-body {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(161, 98, 7, 0.45) #fef08a;
-    }
-
-    .card.pinned .card-body {
-      scrollbar-color: rgba(133, 77, 14, 0.55) #fde047;
-    }
-
-    .card-body::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .card-body::-webkit-scrollbar-track {
-      background: #fef08a;
-      border-radius: 999px;
-    }
-
-    .card-body::-webkit-scrollbar-thumb {
-      background: rgba(161, 98, 7, 0.42);
-      border-radius: 999px;
-      border: 2px solid #fef08a;
-    }
-
-    .card-body::-webkit-scrollbar-thumb:hover {
-      background: rgba(133, 77, 14, 0.7);
-    }
-
-    .card.pinned .card-body::-webkit-scrollbar-track {
-      background: #fde047;
-    }
-
-    .card.pinned .card-body::-webkit-scrollbar-thumb {
-      border-color: #fde047;
     }
 
     .resize-handle {
@@ -440,12 +403,11 @@
       color: var(--muted);
     }
 
-    /* Modal */
     dialog {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 0;
-      max-width: 560px;
+      max-width: 580px;
       width: calc(100% - 32px);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     }
@@ -513,25 +475,61 @@
       color: #1f2937;
       line-height: 1.55;
     }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .cat-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f9fafb;
+    }
+
+    .cat-color {
+      width: 44px;
+      height: 34px;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .cat-add-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div>
-        <h1>Tablón de Notas de José</h1>
-       <p class="subtitle">Guardado automático permanente en este equipo (localStorage). <b> 🍪Las notas se eliminan al borrar las cookies.  ⚠️ Haz siempre <span class="rojo">backup</span> antes</b></p>
-
+        <h1>misNotas</h1>
+        <p class="subtitle">Guardado local permanente + categorías y copia en JSON</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-primary" id="btnNew">+ Nueva nota</button>
+        <button class="btn" id="btnCats">Categorías</button>
         <button class="btn" id="btnExport">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Hacer Backup
+          Exportar JSON
         </button>
         <button class="btn" id="btnImport">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -539,7 +537,7 @@
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
-          Cargar Backup
+          Importar JSON
         </button>
         <input type="file" id="importFile" accept="application/json" hidden />
       </div>
@@ -548,20 +546,14 @@
 
   <main>
     <section class="toolbar" aria-label="Filtros y búsqueda">
-      <input class="input" id="searchInput" type="search" placeholder="🔎 Buscar por título, contenido o autor..." />
-      <select class="select" id="typeFilter" aria-label="Filtrar por categoría">
-        <option value="todos">Todas las categorías</option>
-        <option value="Antropología">Antropología</option>
-        <option value="Ideas">Ideas</option>
-        <option value="Linux">Linux</option>
-        <option value="Ciberseg">Ciberseg</option>
-      </select>
+      <input class="input" id="searchInput" type="search" placeholder="Buscar por título, contenido o autor..." />
+      <select class="select" id="typeFilter" aria-label="Filtrar por categoría"></select>
       <select class="select" id="sortSelect" aria-label="Ordenar notas">
         <option value="created_desc">Fecha creación (más recientes)</option>
         <option value="created_asc">Fecha creación (más antiguas)</option>
         <option value="updated_desc">Última modificación</option>
       </select>
-      <button class="btn" id="btnClearFilters">Borrar filtros</button>
+      <button class="btn" id="btnClearFilters">Limpiar</button>
     </section>
 
     <div class="stats">
@@ -572,7 +564,7 @@
     <section class="grid" id="notesGrid" aria-live="polite"></section>
   </main>
 
-  <!-- Modal crear/editar -->
+  <!-- Modal crear/editar nota -->
   <dialog id="noteDialog">
     <form id="noteForm" method="dialog">
       <div class="modal-header">
@@ -583,21 +575,16 @@
         <input type="hidden" id="noteId" />
         <div class="field">
           <label for="noteTitle">Título *</label>
-          <input class="input" id="noteTitle" type="text" required maxlength="120" placeholder="Título de la nota" />
+          <input class="input" id="noteTitle" type="text" required maxlength="120" placeholder="Ej. Notas de clase o comando útil" />
         </div>
         <div class="row-2">
           <div class="field">
             <label for="noteType">Categoría</label>
-            <select class="select" id="noteType">
-              <option value="Ideas">Ideas</option>
-              <option value="Antropología">Antropología</option>
-              <option value="Linux">Linux</option>
-              <option value="Ciberseg">Ciberseg</option>
-            </select>
+            <select class="select" id="noteType"></select>
           </div>
           <div class="field">
             <label for="noteAuthor">Quien la escribe</label>
-            <input class="input" id="noteAuthor" type="text" maxlength="60" placeholder="Autor" />
+            <input class="input" id="noteAuthor" type="text" maxlength="60" placeholder="Ej. Ana / Turno mañana" />
           </div>
         </div>
         <div class="field">
@@ -646,17 +633,38 @@
     </div>
   </dialog>
 
+  <!-- Modal gestionar categorías -->
+  <dialog id="catsDialog">
+    <div class="modal-header">
+      <h2>Categorías personalizadas</h2>
+      <button type="button" class="btn btn-sm" id="btnCloseCats" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body">
+      <form class="cat-add-row" id="catAddForm">
+        <input type="color" class="cat-color" id="newCatColor" value="#0284c7" aria-label="Color de categoría" />
+        <input type="text" class="input" id="newCatName" maxlength="32" placeholder="Nueva categoría (ej. Redes, Historia...)" required />
+        <button type="submit" class="btn btn-primary btn-sm">Añadir</button>
+      </form>
+      <div class="cat-list" id="catsList"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" id="btnDoneCats">Listo</button>
+    </div>
+  </dialog>
+
   <script>
-    const STORAGE_KEY = "equipo_notas_pc_v2";
+    const STORAGE_NOTES_KEY = "misnotas_notes_v3";
+    const STORAGE_CATS_KEY = "misnotas_categories_v3";
     const MIN_NOTE_HEIGHT = 210;
     const MAX_NOTE_HEIGHT = 750;
-    const TYPE_LABELS = {
-      Antropología: "Antropología",
-      Ideas: "Ideas",
-      Linux: "Linux",
-      Ciberseg: "Ciberseg"
-    };
 
+    const DEFAULT_CATEGORIES = [
+      { id: "antropologia", label: "Antropología", color: "#0284c7" },
+      { id: "linux", label: "Linux", color: "#059669" },
+      { id: "ciberseguridad", label: "Ciberseguridad", color: "#7c3aed" }
+    ];
+
+    let categories = [];
     let notes = [];
     let viewingNoteId = null;
     let resizeState = null;
@@ -670,6 +678,7 @@
       sort: document.getElementById("sortSelect"),
       clearFilters: document.getElementById("btnClearFilters"),
       btnNew: document.getElementById("btnNew"),
+      btnCats: document.getElementById("btnCats"),
       btnExport: document.getElementById("btnExport"),
       btnImport: document.getElementById("btnImport"),
       importFile: document.getElementById("importFile"),
@@ -689,15 +698,17 @@
       viewContent: document.getElementById("viewContent"),
       btnViewPin: document.getElementById("btnViewPin"),
       btnViewEdit: document.getElementById("btnViewEdit"),
-      btnViewDelete: document.getElementById("btnViewDelete")
+      btnViewDelete: document.getElementById("btnViewDelete"),
+      catsDialog: document.getElementById("catsDialog"),
+      catAddForm: document.getElementById("catAddForm"),
+      newCatColor: document.getElementById("newCatColor"),
+      newCatName: document.getElementById("newCatName"),
+      catsList: document.getElementById("catsList")
     };
 
     function formatDate(iso) {
       if (!iso) return "";
-      return new Date(iso).toLocaleString("es-ES", {
-        dateStyle: "short",
-        timeStyle: "short"
-      });
+      return new Date(iso).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" });
     }
 
     function stripHtml(html) {
@@ -718,26 +729,153 @@
       return Number.isFinite(n) && n >= MIN_NOTE_HEIGHT ? Math.min(MAX_NOTE_HEIGHT, Math.round(n)) : null;
     }
 
-    function loadNotes() {
+    function slugifyCategoryId(label) {
+      return String(label || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || `cat-${Date.now()}`;
+    }
+
+    function isValidHexColor(color) {
+      return /^#[0-9a-fA-F]{6}$/.test(String(color || ""));
+    }
+
+    function sanitizeCategories(rawCats) {
+      if (!Array.isArray(rawCats) || rawCats.length === 0) {
+        return DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+      }
+      const seen = new Set();
+      const result = [];
+      for (const item of rawCats) {
+        if (!item || !item.label) continue;
+        const label = String(item.label).trim().slice(0, 32);
+        if (!label) continue;
+        let id = slugifyCategoryId(item.id || label);
+        while (seen.has(id)) id = `${id}-${result.length + 1}`;
+        seen.add(id);
+        result.push({
+          id,
+          label,
+          color: isValidHexColor(item.color) ? item.color : "#0284c7"
+        });
+      }
+      return result.length ? result : DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+    }
+
+    function getCategoryById(id) {
+      return categories.find((c) => c.id === id) || categories[0] || { id: "general", label: "General", color: "#059669" };
+    }
+
+    function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        notes = raw ? JSON.parse(raw) : [];
+        const rawCats = localStorage.getItem(STORAGE_CATS_KEY);
+        categories = sanitizeCategories(rawCats ? JSON.parse(rawCats) : null);
+      } catch {
+        categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+      }
+
+      try {
+        const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
+        notes = rawNotes ? JSON.parse(rawNotes) : [];
         if (!Array.isArray(notes)) notes = [];
       } catch {
         notes = [];
       }
     }
 
-    function saveNotes() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    function saveData() {
+      localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(categories));
+      localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
       updateStorageInfo();
     }
 
     function updateStorageInfo() {
-      const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
-      const kb = (bytes / 1024).toFixed(1);
+      const payload = JSON.stringify({ app: "misNotas", version: 3, categories, notes });
+      const kb = (new Blob([payload]).size / 1024).toFixed(1);
       els.storageInfo.textContent = `Almacenamiento local usado: ${kb} KB`;
     }
+
+    function syncCategorySelects() {
+      const currentFilter = els.typeFilter.value || "todos";
+      const currentNoteType = els.noteType.value;
+
+      els.typeFilter.innerHTML =
+        `<option value="todos">Todas las categorías</option>` +
+        categories.map((c) => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.label)}</option>`).join("");
+      els.typeFilter.value = categories.some((c) => c.id === currentFilter) ? currentFilter : "todos";
+
+      els.noteType.innerHTML = categories
+        .map((c) => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.label)}</option>`)
+        .join("");
+      if (currentNoteType && categories.some((c) => c.id === currentNoteType)) {
+        els.noteType.value = currentNoteType;
+      }
+    }
+
+    function renderCatsModal() {
+      els.catsList.innerHTML = categories.map((cat) => `
+        <div class="cat-row" data-cat-id="${escapeAttr(cat.id)}">
+          <input type="color" class="cat-color" value="${escapeAttr(cat.color)}" onchange="updateCategory('${escapeAttr(cat.id)}', this.closest('.cat-row').querySelector('input[type=text]').value, this.value)" />
+          <input type="text" class="input" maxlength="32" value="${escapeAttr(cat.label)}" onchange="updateCategory('${escapeAttr(cat.id)}', this.value, this.closest('.cat-row').querySelector('input[type=color]').value)" />
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteCategory('${escapeAttr(cat.id)}')">Borrar</button>
+        </div>
+      `).join("");
+    }
+
+    window.updateCategory = function(id, label, color) {
+      const cat = categories.find((c) => c.id === id);
+      if (!cat) return;
+      const cleanLabel = String(label || "").trim().slice(0, 32);
+      if (cleanLabel) cat.label = cleanLabel;
+      if (isValidHexColor(color)) cat.color = color;
+      saveData();
+      syncCategorySelects();
+      render();
+    };
+
+    window.deleteCategory = function(id) {
+      if (categories.length <= 1) {
+        alert("Debe quedar al menos una categoría.");
+        return;
+      }
+      const cat = categories.find((c) => c.id === id);
+      if (!cat) return;
+      const fallback = categories.find((c) => c.id !== id);
+      const affected = notes.filter((n) => n.type === id).length;
+      const msg = affected
+        ? `¿Borrar "${cat.label}"? Sus ${affected} notas pasarán a "${fallback.label}".`
+        : `¿Borrar la categoría "${cat.label}"?`;
+      if (!confirm(msg)) return;
+
+      notes.forEach((n) => {
+        if (n.type === id) n.type = fallback.id;
+      });
+      categories = categories.filter((c) => c.id !== id);
+      saveData();
+      syncCategorySelects();
+      renderCatsModal();
+      render();
+    };
+
+    els.catAddForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const label = els.newCatName.value.trim().slice(0, 32);
+      const color = isValidHexColor(els.newCatColor.value) ? els.newCatColor.value : "#0284c7";
+      if (!label) return;
+
+      let id = slugifyCategoryId(label);
+      if (categories.some((c) => c.id === id)) {
+        id = `${id}-${Date.now().toString().slice(-3)}`;
+      }
+      categories.push({ id, label, color });
+      els.newCatName.value = "";
+      saveData();
+      syncCategorySelects();
+      renderCatsModal();
+      render();
+    });
 
     function getFilteredNotes() {
       const q = els.search.value.trim().toLowerCase();
@@ -768,19 +906,22 @@
 
     function render() {
       const list = getFilteredNotes();
-      els.statsCount.textContent = `${list.length} ${list.length === 1 ? "nota" : "notas"} mostradas (${notes.length} en total)`;
+      const pinnedShown = list.filter((n) => Boolean(n.pinned)).length;
+      const pinnedLabel = `${pinnedShown} ${pinnedShown === 1 ? "fijada" : "fijadas"}`;
+      els.statsCount.textContent =
+        `${list.length} ${list.length === 1 ? "nota" : "notas"} mostradas (${pinnedLabel} · ${notes.length} en total)`;
 
       if (list.length === 0) {
         els.grid.innerHTML = `
           <div class="empty" style="grid-column: 1 / -1;">
-            No hay notas que coincidan con el filtro actual. Pulsa la tecla <strong>➕</strong> o el botón  <strong style="border: 1px blue solid;">+ Nueva nota</strong> para crear una.
+            No hay notas que coincidan con el filtro actual. Pulsa <strong>+ Nueva nota</strong> para crear una.
           </div>
         `;
         return;
       }
 
       els.grid.innerHTML = list.map((note) => {
-        const typeKey = TYPE_LABELS[note.type] ? note.type : "Ideas";
+        const cat = getCategoryById(note.type);
         const isPinned = Boolean(note.pinned);
         const pinBadge = isPinned ? `<span class="pin-indicator">📌 Fijada</span>` : "";
         const authorText = note.author ? ` · Por ${escapeHtml(note.author)}` : "";
@@ -788,13 +929,14 @@
           ? `Editada: ${formatDate(note.updatedAt)}`
           : "";
         const savedHeight = normalizeHeight(note.height);
-        const heightStyle = savedHeight ? `style="height: ${savedHeight}px;"` : "";
+        const heightStyle = savedHeight ? `height: ${savedHeight}px;` : "";
+        const cardStyle = `style="--cat-color: ${escapeAttr(cat.color)}; ${heightStyle}"`;
 
         return `
-          <article class="card ${isPinned ? "pinned" : ""}" data-type="${escapeAttr(typeKey)}" ${heightStyle} onclick="openView('${note.id}')">
+          <article class="card ${isPinned ? "pinned" : ""}" ${cardStyle} onclick="openView('${note.id}')">
             <div class="card-top">
               <h2 class="card-title">${pinBadge}${escapeHtml(note.title)}</h2>
-              <span class="badge">${TYPE_LABELS[typeKey]}</span>
+              <span class="badge" style="--cat-color: ${escapeAttr(cat.color)}; --cat-bg: ${escapeAttr(cat.color)}1a;">${escapeHtml(cat.label)}</span>
             </div>
             <div class="card-body">${sanitizeHtml(note.content)}</div>
             <div class="card-meta">
@@ -847,7 +989,7 @@
       els.dialogTitle.textContent = "Nueva nota";
       els.noteId.value = "";
       els.noteTitle.value = "";
-      els.noteType.value = "Ideas";
+      els.noteType.value = categories[0]?.id || "general";
       els.noteAuthor.value = "";
       els.noteContent.innerHTML = "";
       els.fontSizeSelect.value = "";
@@ -861,7 +1003,7 @@
       els.dialogTitle.textContent = "Editar nota";
       els.noteId.value = note.id;
       els.noteTitle.value = note.title;
-      els.noteType.value = TYPE_LABELS[note.type] ? note.type : "Ideas";
+      els.noteType.value = getCategoryById(note.type).id;
       els.noteAuthor.value = note.author || "";
       els.noteContent.innerHTML = sanitizeHtml(note.content);
       els.fontSizeSelect.value = "";
@@ -872,10 +1014,12 @@
     window.openView = function(id) {
       const note = notes.find((n) => n.id === id);
       if (!note) return;
-      const typeKey = TYPE_LABELS[note.type] ? note.type : "Ideas";
+      const cat = getCategoryById(note.type);
       viewingNoteId = note.id;
       els.viewTitle.textContent = note.title;
-      els.viewBadge.textContent = TYPE_LABELS[typeKey];
+      els.viewBadge.textContent = cat.label;
+      els.viewBadge.style.setProperty("--cat-color", cat.color);
+      els.viewBadge.style.setProperty("--cat-bg", `${cat.color}1a`);
       const author = note.author ? ` · Por ${note.author}` : "";
       const updated = note.updatedAt && note.updatedAt !== note.createdAt
         ? ` · Editada: ${formatDate(note.updatedAt)}`
@@ -890,7 +1034,7 @@
       const note = notes.find((n) => n.id === id);
       if (!note) return;
       note.pinned = !note.pinned;
-      saveNotes();
+      saveData();
       render();
       if (viewingNoteId === id && els.viewDialog.open) {
         syncViewPinButton(note);
@@ -903,7 +1047,7 @@
       if (!confirm(`¿Borrar la nota "${note.title}"?`)) return;
       notes = notes.filter((n) => n.id !== id);
       if (viewingNoteId === id) viewingNoteId = null;
-      saveNotes();
+      saveData();
       render();
     };
 
@@ -917,7 +1061,6 @@
       const startHeight = card.getBoundingClientRect().height;
       card.classList.add("resizing");
       e.currentTarget.setPointerCapture?.(e.pointerId);
-
       resizeState = { id, card, note, startY, startHeight };
 
       const onMove = (ev) => {
@@ -933,7 +1076,7 @@
       const onUp = () => {
         if (!resizeState) return;
         resizeState.card.classList.remove("resizing");
-        saveNotes();
+        saveData();
         resizeState = null;
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
@@ -947,14 +1090,13 @@
 
     function enableBackdropClose(dialog) {
       dialog.addEventListener("click", (e) => {
-        if (e.target === dialog) {
-          dialog.close();
-        }
+        if (e.target === dialog) dialog.close();
       });
     }
 
     enableBackdropClose(els.viewDialog);
     enableBackdropClose(els.noteDialog);
+    enableBackdropClose(els.catsDialog);
 
     els.noteForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -964,6 +1106,7 @@
 
       const now = new Date().toISOString();
       const id = els.noteId.value;
+      const type = getCategoryById(els.noteType.value).id;
 
       if (id) {
         const idx = notes.findIndex((n) => n.id === id);
@@ -971,7 +1114,7 @@
           notes[idx] = {
             ...notes[idx],
             title,
-            type: els.noteType.value,
+            type,
             author: els.noteAuthor.value.trim(),
             content: contentHtml,
             updatedAt: now
@@ -981,7 +1124,7 @@
         notes.push({
           id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
           title,
-          type: els.noteType.value,
+          type,
           author: els.noteAuthor.value.trim(),
           content: contentHtml,
           pinned: false,
@@ -991,7 +1134,7 @@
         });
       }
 
-      saveNotes();
+      saveData();
       render();
       els.noteDialog.close();
     });
@@ -1012,6 +1155,12 @@
     });
 
     els.btnNew.addEventListener("click", openNew);
+    els.btnCats.addEventListener("click", () => {
+      renderCatsModal();
+      els.catsDialog.showModal();
+    });
+    document.getElementById("btnCloseCats").addEventListener("click", () => els.catsDialog.close());
+    document.getElementById("btnDoneCats").addEventListener("click", () => els.catsDialog.close());
     document.getElementById("btnCloseDialog").addEventListener("click", () => els.noteDialog.close());
     document.getElementById("btnCancelDialog").addEventListener("click", () => els.noteDialog.close());
 
@@ -1042,11 +1191,17 @@
     });
 
     els.btnExport.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
+      const payload = {
+        app: "misNotas",
+        version: 3,
+        categories,
+        notes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `notas-operadores-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `misnotas-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -1058,18 +1213,26 @@
       try {
         const text = await file.text();
         const imported = JSON.parse(text);
-        if (!Array.isArray(imported)) throw new Error("Formato inválido");
+        const isWrapped = !Array.isArray(imported) && imported && Array.isArray(imported.notes);
+        const rawNotes = isWrapped ? imported.notes : imported;
+        if (!Array.isArray(rawNotes)) throw new Error("Formato inválido");
+
+        const nextCategories = isWrapped && Array.isArray(imported.categories)
+          ? sanitizeCategories(imported.categories)
+          : categories;
 
         const replacedNotes = [];
-        for (const item of imported) {
+        for (const item of rawNotes) {
           if (!item || !item.title || !stripHtml(item.content)) continue;
-          const normalizedType = String(item.type || "").toLowerCase();
+          const matchedCat = nextCategories.find(
+            (c) => c.id === item.type || c.label.toLowerCase() === String(item.type || "").toLowerCase()
+          );
           replacedNotes.push({
             id: item.id
               ? String(item.id)
               : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random())),
             title: String(item.title),
-            type: TYPE_LABELS[normalizedType] ? normalizedType : "Ideas",
+            type: matchedCat ? matchedCat.id : nextCategories[0].id,
             author: item.author ? String(item.author) : "",
             content: sanitizeHtml(String(item.content)),
             pinned: Boolean(item.pinned),
@@ -1083,21 +1246,21 @@
           return;
         }
 
+        categories = nextCategories;
         notes = replacedNotes;
-        saveNotes();
+        saveData();
+        syncCategorySelects();
         render();
-        alert(`Se cargaron ${notes.length} notas.`);
+        alert(`Se cargaron ${notes.length} notas y ${categories.length} categorías.`);
       } catch {
-        alert("No se pudo importar el archivo. Asegúrate de que es un JSON válido exportado desde esta app.");
+        alert("No se pudo importar el archivo. Asegúrate de que es un JSON válido exportado desde misNotas.");
       } finally {
         e.target.value = "";
       }
     });
 
-
-document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
-
       const active = document.activeElement;
       const isTyping =
         active &&
@@ -1105,9 +1268,8 @@ document.addEventListener("keydown", (e) => {
           active.tagName === "TEXTAREA" ||
           active.tagName === "SELECT" ||
           active.isContentEditable);
-
       if (isTyping) return;
-      if (els.noteDialog.open || els.viewDialog.open) return;
+      if (els.noteDialog.open || els.viewDialog.open || els.catsDialog.open) return;
 
       if (e.key === "+" || e.code === "NumpadAdd") {
         e.preventDefault();
@@ -1115,16 +1277,16 @@ document.addEventListener("keydown", (e) => {
       }
     });
 
-    loadNotes();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+
+    loadData();
+    syncCategorySelects();
     updateStorageInfo();
     render();
-
-
-    if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
-  });
-}
   </script>
 </body>
 </html>
