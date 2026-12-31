@@ -6,7 +6,7 @@ Aplicación web ligera, *local-first* y configurada como **PWA (Progressive Web 
 
 * **CRUD completo de notas:** crear, leer, editar y borrar notas con guardado automático en `localStorage` (sobrevive a cierres y reinicios del equipo).
 * **Editor con formato enriquecido:** barra de formato para **negrita**, **cursiva**, **subrayado** y **tamaño de texto** (con sanitización básica al guardar e importar).
-* **Categorías personalizables con color:** añade, renombra, cambia el color o elimina categorías (por defecto: *Antropología*, *Linux* y *Ciberseguridad*).
+* **Categorías personalizables con color:** añade, renombra, cambia el color o elimina categorías.
 * **Tipos de notas:** Puedes crear notas con texto normal o notas del tipo lista, muy útil para listas de la compra, TODO's, etc. 
 * **Fijar notas (`pinned`):** las notas fijadas se mantienen arriba del todo y el contador muestra cuántas hay fijadas.
 * **Redimensión vertical:** arrastra desde la esquina inferior derecha de cada nota para ajustar su alto (se guarda en `localStorage` y en el JSON).
