@@ -43,7 +43,7 @@ Aplicación web ligera, *local-first* y configurada como **PWA (Progressive Web 
 
 ## Notas sobre datos y actualizaciones
 
-* **Almacenamiento independiente por dispositivo/origen:** las notas de `localStorage` no se sincronizan automáticamente entre el PC y el móvil ni entre distintos dominios. Usa **Exportar JSON** e **Importar JSON** para mover copias (incluyendo categorías).
+* **Almacenamiento independiente por dispositivo/origen:** las notas de `localStorage` no se sincronizan automáticamente entre el PC y el móvil ni entre distintos dominios. Usa **Descargar Backup** y **Cargar Backup** para mover copias (incluyendo categorías).
 * **Caché del Service Worker:** al modificar `index.html` o `manifest.json`, incrementa `CACHE_NAME` en `service-worker.js` para forzar la actualización en los dispositivos.
 
 ## Privacidad y seguridad
